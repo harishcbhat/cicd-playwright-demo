@@ -1,0 +1,20 @@
+<!doctype html>
+  <html>
+    <head><title>CICD Demo</title></head>
+    <body>
+      <h1 data-testid="title">Hello CI/CD</h1>
+      <input data-testid="item-input" placeholder="Add item" />
+      <button data-testid="add-btn" onclick="add()">Add</button>
+      <ul data-testid="list"></ul>
+      <script>
+        function add() {
+          const i = document.querySelector('[data-testid=item-input]');
+          if (!i.value) return;
+          const li = document.createElement('li');
+          li.textContent = i.value;
+          document.querySelector('[data-testid=list]').appendChild(li);
+          i.value = '';
+        }
+      </script>
+    </body>
+  </html>
